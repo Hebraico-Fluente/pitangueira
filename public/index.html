@@ -376,6 +376,7 @@
   .galeria .texto { margin: 0 0 18px; max-width: 70ch; }
   .fotos { columns: 3 230px; column-gap: 12px; }
   .fotos > * { break-inside: avoid; margin-bottom: 12px; border-radius: 14px; overflow: hidden; }
+  .fotos video { width: 100%; display: block; background: #000; }
   .fotos .ph { aspect-ratio: 3 / 4; }
   .fotos .ph:nth-child(3n+2) { aspect-ratio: 1; }
 
@@ -839,15 +840,15 @@ const PORTFOLIO = [
   { nome: "Henrique & Rafael", local: "Identidade visual completa · Morretes, PR", data: "27.04.2027",
     texto: "Monograma, save the date em formato de livro, convite, leque com o cronograma, menus do bar e papelaria em verde, vinho e terracota.",
     capa: "fotos/henrique-rafael/capa.webp", fotos: ["fotos/henrique-rafael/01.webp", "fotos/henrique-rafael/02.webp", "fotos/henrique-rafael/03.webp", "fotos/henrique-rafael/04.webp", "fotos/henrique-rafael/05.webp", "fotos/henrique-rafael/06.webp"] },
+  { nome: "Iza & Tom", local: "Monograma e identidade", data: "",
+    texto: "Lettering dos nomes do casal para a identidade do casamento.",
+    capa: "fotos/iza-tom/capa.webp", videos: [{ src: "fotos/iza-tom/video.mp4", poster: "fotos/iza-tom/video-poster.webp" }], fotos: ["fotos/iza-tom/1.webp"] },
   { nome: "Sarah & Julia", local: "Save the date em disco de vinil · Belo Horizonte", data: "16.11.2027",
     texto: "Save the date em formato de disco de vinil: capa com ilustração floral e o selo com a data e a cidade.",
     capa: "fotos/sarah-julia/capa.webp", fotos: ["fotos/sarah-julia/1.webp"] },
   { nome: "Karina & Natan", local: "O jornal do amor", data: "24.04.2027",
     texto: "Save the date em formato de jornal: “Os rumores confirmam: Karina e Natan vão se casar!”.",
     capa: "fotos/karina-natan/capa.webp", fotos: ["fotos/karina-natan/1.webp"] },
-  { nome: "Iza & Tom", local: "Monograma e identidade", data: "",
-    texto: "Lettering dos nomes do casal para a identidade do casamento.",
-    capa: "fotos/iza-tom/capa.webp", fotos: ["fotos/iza-tom/1.webp"] },
 ];
 
 // Perguntas frequentes (pergunta e resposta). Adicione, edite ou remova à vontade.
@@ -1336,8 +1337,9 @@ function abrirGaleria(p, i) {
   $("#gal-titulo").textContent = p.nome;
   $("#gal-sub").textContent = [p.local, p.data].filter(Boolean).join(" · ");
   $("#gal-texto").textContent = p.texto || "";
+  const videos = (p.videos || []).map(v => `<video src="${v.src}" poster="${v.poster || ""}" controls playsinline preload="metadata"></video>`).join("");
   $("#gal-fotos").innerHTML = p.fotos && p.fotos.length
-    ? p.fotos.map((f, n) => foto(f, `${p.nome}, foto ${n + 1}`)).join("")
+    ? videos + p.fotos.map((f, n) => foto(f, `${p.nome}, foto ${n + 1}`)).join("")
     : Array.from({ length: 6 }, (_, n) => placeholder(i + n)).join("");
   $("#galeria").showModal();
 }
