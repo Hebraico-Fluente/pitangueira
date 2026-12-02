@@ -350,13 +350,13 @@
 
   /* ---------- Portfólio ---------- */
   .port-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; }
-  .projeto { border: 0; padding: 0; background: none; text-align: left; color: inherit; display: block; }
+  .projeto { border: 0; padding: 0; background: none; text-align: left; color: inherit; display: flex; flex-direction: column; justify-content: flex-start; align-self: start; }
   .projeto .capa { aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; position: relative; }
   .projeto .capa img, .projeto .capa .ph { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
   .projeto:hover .capa img, .projeto:hover .capa .ph { transform: scale(1.04); }
   .projeto .capa .ver { position: absolute; left: 14px; bottom: 14px; background: #fff; color: var(--bordo); font-size: .8rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; }
   .projeto:hover .capa .ver, .projeto:focus-visible .capa .ver { opacity: 1; transform: none; }
-  .projeto .info { padding: 14px 4px 0; }
+  .projeto .info { padding: 14px 4px 0; min-height: 5.2rem; }
   .projeto h3 { font-family: var(--f-script); font-size: 2.3rem; color: var(--bordo); line-height: 1; }
   .projeto .info p { margin: 4px 0 0; color: var(--suave); font-size: .88rem; }
   .ph { display: grid; place-items: center; color: rgba(255,255,255,.9); font-family: var(--f-script); font-size: 1.8rem; position: relative; overflow: hidden; }
